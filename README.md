@@ -27,6 +27,14 @@ BIASlab introduction animation originally designed and written (in Python) by Wo
 transitions and looping message-passing / active-inference timelines, and `draw.ts` the
 rendering. Math is typeset with KaTeX at build time.
 
+## Hello World animation
+
+The section "Hello World with RxInfer" shows how the code of a model becomes a picture, in
+`app/components/helloModel/`. `content.ts` holds the code, the steps, and the results, which are the
+output of RxInfer 6.4 for this model. `ModelPicture.tsx` draws the picture in the style of
+`visualize_model`, and `HelloModel.tsx` plays the steps. If the example changes, run it in Julia and
+copy the new results and the new error.
+
 ## Site deployment
 
 The site is deployed automatically when a PR is merged into `main`.

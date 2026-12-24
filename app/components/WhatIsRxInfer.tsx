@@ -6,7 +6,7 @@ export default function WhatIsRxInfer() {
     return (
         <section id="what-is-rxinfer">
             <p className="text-xl text-center text-gray-700 leading-relaxed mt-8 mb-16">
-                Welcome to RxInfer.jl - a powerful Julia package for fast and flexible Bayesian inference. By combining message passing algorithms with model's graph structure, RxInfer makes probabilistic programming both efficient and accessible. Whether you're working on machine learning, signal processing, or complex statistical models, RxInfer provides the tools you need to solve real-world inference problems.
+                RxInfer.jl is a Julia package for Bayesian inference. You write a probabilistic model as Julia code, RxInfer turns it into a factor graph, and message passing on that graph computes the posterior distributions. It is used for signal processing, machine learning, and active inference.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -17,7 +17,7 @@ export default function WhatIsRxInfer() {
                     </div>
                     <h3 className="text-xl font-semibold mb-2 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Documentation</h3>
                     <p className="text-gray-600 text-center">
-                        Learn how to use RxInfer with our comprehensive guides and API reference
+                        Guides for each part of RxInfer, and the API reference
                     </p>
                 </Link>
 
@@ -28,7 +28,7 @@ export default function WhatIsRxInfer() {
                     </div>
                     <h3 className="text-xl font-semibold mb-2 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">Examples</h3>
                     <p className="text-gray-600 text-center">
-                        Explore practical examples and tutorials to get started quickly
+                        More than 60 notebooks, from a coin toss to a drone controller
                     </p>
                 </Link>
             </div>

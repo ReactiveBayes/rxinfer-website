@@ -15,7 +15,7 @@ interface YouTubeVideo {
 
 const featuredTalk: YouTubeVideo = {
     title: "RxInfer: Reactive Message Passing Based Inference",
-    description: "Learn about the core concepts behind RxInfer, its implementation, and how it enables reactive probabilistic programming with message passing-based inference. This talk from JuliaCon 2023 covers the fundamental principles and demonstrates real-world applications.",
+    description: "The talk explains reactive message passing, how RxInfer implements it, and what it is used for.",
     videoId: "qXrvDVm_fnE",
     author: "Dmitry Bagaev",
     tags: ["JuliaCon 2023", "Tutorial", "Message Passing", "Reactive Programming"]
@@ -117,18 +117,18 @@ export default function YouTubeVideos() {
         <section id="videos" className="w-full flex flex-col gap-16 py-20">
             <BlockHeader
                 id="videos"
-                title="Watch JuliaCon Talk"
-                subtitle="Deep dive into RxInfer's architecture and capabilities"
+                title="Videos"
+                subtitle="A talk about RxInfer at JuliaCon 2023"
                 align="center"
             />
             <FeaturedVideoCard video={featuredTalk} />
 
             <div className="flex flex-col gap-4">
                 <h1 className="text-3xl font-bold text-center bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
-                    Community Videos
+                    Community videos
                 </h1>
                 <p className="text-gray-600 text-center mb-8">
-                    Join our growing community and explore more videos from Julia developers. Share your own experiences and connect with fellow RxInfer users!
+                    Tutorials and talks by RxInfer users and developers
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {communityVideos.map((video, index) => (

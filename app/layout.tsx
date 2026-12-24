@@ -12,8 +12,8 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "RxInfer.jl - Fast and Flexible Bayesian Inference",
-  description: "RxInfer.jl is a Julia package for fast and flexible Bayesian inference, combining message passing and automatic differentiation for efficient probabilistic programming.",
+  title: "RxInfer.jl: Bayesian inference in Julia",
+  description: "RxInfer.jl is a Julia package for Bayesian inference. It turns a probabilistic model into a factor graph and computes posterior distributions with message passing.",
   icons: {
     icon: [
       { url: '/favicon.svg' },  // SVG favicon
@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     ]
   },
   openGraph: {
-    title: "RxInfer.jl - Fast and Flexible Bayesian Inference",
-    description: "RxInfer.jl is a Julia package for fast and flexible Bayesian inference, combining message passing and automatic differentiation for efficient probabilistic programming.",
+    title: "RxInfer.jl: Bayesian inference in Julia",
+    description: "RxInfer.jl is a Julia package for Bayesian inference. It turns a probabilistic model into a factor graph and computes posterior distributions with message passing.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RxInfer.jl - Fast and Flexible Bayesian Inference",
-    description: "RxInfer.jl is a Julia package for fast and flexible Bayesian inference, combining message passing and automatic differentiation for efficient probabilistic programming.",
+    title: "RxInfer.jl: Bayesian inference in Julia",
+    description: "RxInfer.jl is a Julia package for Bayesian inference. It turns a probabilistic model into a factor graph and computes posterior distributions with message passing.",
   },
   verification: {
     google: 'googlebd9cfe2856e26e83',

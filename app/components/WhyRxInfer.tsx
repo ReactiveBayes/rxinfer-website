@@ -3,13 +3,15 @@
 import { useRef, useState, useEffect } from 'react'
 import BlockHeader from './BlockHeader'
 import {
-    UserCheck, // User Friendly
+    Code2, // Models as code
     Waves, // Streaming
     GitMerge, // Hybrid
     Scale, // Scalable
     Puzzle, // Extensible
     Users, // Community Driven
-    Cpu // Compiled
+    Cpu, // Compiled
+    Workflow, // Pictures
+    MessageCircleWarning // Errors
 } from 'lucide-react'
 
 // Julia colors
@@ -125,59 +127,73 @@ export default function WhyRxInfer() {
         <section id="why-rxinfer" className="flex flex-col gap-8 w-full py-20">
             <BlockHeader
                 title="Why RxInfer?"
-                subtitle="Discover the power of reactive Bayesian inference"
+                subtitle="What you can do with it"
                 id="why-rxinfer"
                 align="center"
             />
             <div className="">
                 <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                     <Feature
-                        icon={UserCheck}
-                        title="User Friendly"
-                        description="Clean specification of probabilistic models and inference constraints."
+                        icon={Code2}
+                        title="Models as Julia code"
+                        description="Write a model with ~ statements, loops, and submodels. Constraints on the posterior go in a separate block."
                         colorIndex={0}
                         align="left"
                     />
                     <Feature
-                        icon={Waves}
-                        title="Streaming Datasets"
-                        description="Reactive message passing-based inference for streaming datasets."
+                        icon={Workflow}
+                        title="Model visualization"
+                        description="visualize_model draws the structure of a model and its constraints, as an interactive picture in Pluto and Jupyter."
                         colorIndex={1}
                         align="left"
                     />
                     <Feature
-                        icon={GitMerge}
-                        title="Hybrid Models"
-                        description="Support for hybrid models combining discrete and continuous latent variables."
+                        icon={MessageCircleWarning}
+                        title="Errors with suggestions"
+                        description="If a prior does not fit or a constraint is missing, the error names the statement and suggests a change."
                         colorIndex={2}
                         align="left"
                     />
                     <Feature
-                        icon={Scale}
-                        title="Scalable"
-                        description="Scalability for large models with millions of parameters and observations."
+                        icon={Waves}
+                        title="Streaming data"
+                        description="Posteriors update with each new observation, without a new run on all the data."
                         colorIndex={3}
                         align="left"
                     />
                     <Feature
-                        icon={Puzzle}
-                        title="Extensible"
-                        description="Designed to be extended with custom nodes and message passing rules, in packages of their own."
+                        icon={GitMerge}
+                        title="Hybrid models"
+                        description="One model can have both discrete and continuous latent variables."
                         colorIndex={4}
                         align="left"
                     />
                     <Feature
-                        icon={Users}
-                        title="Community Driven"
-                        description="Join our vibrant community of developers and researchers."
+                        icon={Scale}
+                        title="Large models"
+                        description="Inference scales to models with millions of parameters and observations."
                         colorIndex={5}
                         align="left"
                     />
                     <Feature
-                        icon={Cpu}
-                        title="Compiled Inference"
-                        description="Compile inference into a single XLA program with Reactant.jl, for CPUs and GPUs (partial support)."
+                        icon={Puzzle}
+                        title="Custom nodes and rules"
+                        description="Add your own nodes and message passing rules, also from a separate package."
                         colorIndex={0}
+                        align="left"
+                    />
+                    <Feature
+                        icon={Cpu}
+                        title="Compiled inference"
+                        description="Compile inference into one XLA program with Reactant.jl, for CPUs and GPUs (partial support)."
+                        colorIndex={1}
+                        align="left"
+                    />
+                    <Feature
+                        icon={Users}
+                        title="Open source community"
+                        description="Ask questions and share models in the discussions on GitHub."
+                        colorIndex={2}
                         align="left"
                     />
                 </div>
