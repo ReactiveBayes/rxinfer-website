@@ -5,53 +5,39 @@ import { Boxes, LucideIcon, Pause, Play, Split, TriangleAlert } from 'lucide-rea
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useIsVisible } from '../../hooks/useIsVisible';
-import { PART_LINES, Part, STEPS, partOfLine } from './content';
+import { STEPS } from './content';
 import ModelPicture from './ModelPicture';
 
 const ICONS: LucideIcon[] = [Boxes, Split, TriangleAlert];
-/** Milliseconds that a finished step stays before the next one starts. */
-const REST = 4500;
+/** Milliseconds that a step stays before the next one starts. */
+const PACE = 6500;
 
-// Shows how the code of a model becomes a picture, step by step. It plays by itself while it is on the screen;
-// a click on a step plays only that step.
+// Shows the code of a model next to its picture, in three steps. It plays by itself while it is on the screen;
+// a click on a step stops it there.
 export default function HelloModel() {
     const [step, setStep] = useState(0);
-    const [beat, setBeat] = useState(0);
     const [playing, setPlaying] = useState(true);
     const [reduced, setReduced] = useState(false);
-    const [hot, setHot] = useState<Part | null>(null);
     const tabs = useRef<(HTMLButtonElement | null)[]>([]);
     const { isVisible, targetRef } = useIsVisible({ threshold: 0.25 });
 
     const current = STEPS[step];
-    const last = current.beats.length - 1;
 
     useEffect(() => {
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         setReduced(true);
         setPlaying(false);
-        setBeat(STEPS[0].beats.length - 1);
     }, []);
 
     useEffect(() => {
-        if (!isVisible || reduced || hot) return;
-        if (beat < last) {
-            const timer = setTimeout(() => setBeat(beat + 1), current.pace);
-            return () => clearTimeout(timer);
-        }
-        if (!playing) return;
-        const timer = setTimeout(() => {
-            setStep((step + 1) % STEPS.length);
-            setBeat(0);
-        }, REST);
+        if (!isVisible || reduced || !playing) return;
+        const timer = setTimeout(() => setStep((step + 1) % STEPS.length), PACE);
         return () => clearTimeout(timer);
-    }, [isVisible, reduced, hot, playing, step, beat, last, current.pace]);
+    }, [isVisible, reduced, playing, step]);
 
     const select = (i: number) => {
         setPlaying(false);
-        setHot(null);
         setStep(i);
-        setBeat(reduced ? STEPS[i].beats.length - 1 : 0);
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -64,22 +50,15 @@ export default function HelloModel() {
     };
 
     const failing = current.title === 'Errors';
-    const active = hot ? PART_LINES[hot] : current.beats[beat];
     const lineProps = (line: number) => {
-        const [from, to] = current.block;
-        const on = line === active;
-        const red = failing && line === 6 && beat > 0;
+        const on = current.lines.includes(line);
         return {
-            onPointerEnter: () => setHot(partOfLine(current, line)),
-            onPointerLeave: () => setHot(null),
             style: {
                 display: 'block',
                 margin: '0 -1rem',
                 padding: '0 1rem',
-                boxShadow: on ? `inset 3px 0 0 ${red ? '#cf222e' : '#0aa8a7'}` : 'none',
-                background: on ? (red ? '#ffebe9' : '#e3f6f5') : 'transparent',
-                opacity: on || (line >= from && line <= to) ? 1 : 0.35,
-                transition: 'background .3s, opacity .3s',
+                boxShadow: on ? `inset 3px 0 0 ${failing ? '#cf222e' : '#0aa8a7'}` : 'none',
+                background: on ? (failing ? '#ffebe9' : '#e3f6f5') : 'transparent',
             },
         };
     };
@@ -122,25 +101,21 @@ export default function HelloModel() {
                         {current.code}
                     </SyntaxHighlighter>
                     {failing && (
-                        <div className="mx-4 mb-4 rounded-xl border border-red-200 bg-white p-4 font-mono text-xs leading-relaxed text-slate-700 transition-opacity duration-500"
-                            style={{ opacity: beat > 0 ? 1 : 0 }}>
+                        <div className="mx-4 mb-4 rounded-xl border border-red-200 bg-white p-4 font-mono text-xs leading-relaxed text-slate-700">
                             <p><span className="font-bold text-red-700">MissingFactorizationError</span>: inference failed, most likely because variables of a statement need a factorization.</p>
                             <p className="mt-2 text-red-700">y[i] ~ Normal(mean = μ, precision = τ)</p>
                             <p>← `μ` and `τ` are unknown together, line 6 of `sensor`</p>
-                            <div className="transition-opacity duration-500" style={{ opacity: beat > 1 ? 1 : 0 }}>
-                                <p className="mt-2">What to try: assume that the variables are independent in the posterior, and start from the priors:</p>
-                                <p className="mt-1 rounded bg-green-50 px-2 py-1 text-green-800">infer(...; constraints = MeanField(), initialization = FromPriors(), iterations = 10)</p>
-                            </div>
+                            <p className="mt-2">What to try: assume that the variables are independent in the posterior, and start from the priors:</p>
+                            <p className="mt-1 rounded bg-green-50 px-2 py-1 text-green-800">infer(...; constraints = MeanField(), initialization = FromPriors(), iterations = 10)</p>
                         </div>
                     )}
                 </div>
                 <div className="flex min-w-0 items-center justify-center p-4 md:p-6">
                     <div className="w-full max-w-[34rem]">
-                        <ModelPicture step={step} beat={beat} hot={hot} onHover={setHot} animate={!reduced} />
+                        <ModelPicture step={step} animate={!reduced} />
                     </div>
                 </div>
             </div>
-            <p className="mt-3 text-center text-xs text-slate-500 md:text-sm">Point at a line or at a node to see which parts belong together</p>
         </div>
     );
 }

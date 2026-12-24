@@ -35,47 +35,27 @@ export interface Step {
     title: string;
     caption: string;
     code: string;
-    /** Lines of `code` that belong to this step; the other lines are dimmed. */
-    block: [number, number];
-    /** The highlighted line at each beat of the animation. */
-    beats: number[];
-    /** Milliseconds between two beats. */
-    pace: number;
+    /** The lines of `code` that this step is about. */
+    lines: number[];
 }
 
 export const STEPS: Step[] = [
     {
         title: 'Model',
-        caption: 'Each ~ statement adds a node to the graph. visualize_model draws the graph, with one box for all steps of a loop.',
-        code: FULL_CODE,
-        block: [1, 8],
-        beats: [3, 4, 5, 6],
-        pace: 1100,
+        caption: 'Write the model as code. RxInfer turns it into a graph, with one box for the whole loop.',
+        code: MODEL_CODE,
+        lines: [],
     },
     {
         title: 'Constraints',
-        caption: 'The constraints make μ and τ independent in the posterior. In the picture, each has its own area, and a cut marks where they separate. infer takes the same constraints.',
+        caption: 'The constraints make μ and τ independent in the posterior. Each has its own area, and a cut marks where they separate.',
         code: FULL_CODE,
-        block: [10, 20],
-        beats: [10, 11, 11, 17],
-        pace: 1100,
+        lines: [10, 11, 12],
     },
     {
         title: 'Errors',
-        caption: 'Without the constraints, this model has no closed-form posterior. The error names the statement and gives the missing arguments.',
+        caption: 'Without the constraints, inference fails. The error shows the line that causes it and suggests a fix.',
         code: ERROR_CODE,
-        block: [1, 13],
-        beats: [10, 6, 6],
-        pace: 1100,
+        lines: [6],
     },
 ];
-
-export type Part = 'mu' | 'tau' | 'loop' | 'y' | 'constraints';
-
-const MODEL_PARTS: Record<number, Part> = { 3: 'mu', 4: 'tau', 5: 'loop', 6: 'y' };
-const CONSTRAINT_PARTS: Record<number, Part> = { 10: 'constraints', 11: 'constraints', 12: 'constraints', 17: 'constraints' };
-
-/** The part of the picture that belongs to a line of the code. */
-export const partOfLine = (step: Step, line: number): Part | null =>
-    MODEL_PARTS[line] ?? (step.code === FULL_CODE ? CONSTRAINT_PARTS[line] : undefined) ?? null;
-export const PART_LINES: Record<Part, number> = { mu: 3, tau: 4, loop: 5, y: 6, constraints: 11 };
