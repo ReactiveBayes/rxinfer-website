@@ -67,7 +67,7 @@ export default function RxInferIsFast() {
         <section id="rxinfer-is-fast" className="w-full gap-12 py-20">
             <BlockHeader
                 id="rxinfer-is-fast"
-                title="Speed"
+                title="Speed and Efficiency"
                 subtitle="A comparison with Hamiltonian Monte Carlo"
                 align="center"
             />

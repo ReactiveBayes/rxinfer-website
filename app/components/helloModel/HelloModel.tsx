@@ -1,14 +1,14 @@
 'use client'
 
 import { KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { Boxes, LucideIcon, Pause, Play, Split, TriangleAlert, Waypoints } from 'lucide-react';
+import { Boxes, LucideIcon, Pause, Play, Split, TriangleAlert } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useIsVisible } from '../../hooks/useIsVisible';
-import { LINE_PARTS, PART_LINES, Part, STEPS } from './content';
+import { PART_LINES, Part, STEPS, partOfLine } from './content';
 import ModelPicture from './ModelPicture';
 
-const ICONS: LucideIcon[] = [Boxes, Split, Waypoints, TriangleAlert];
+const ICONS: LucideIcon[] = [Boxes, Split, TriangleAlert];
 /** Milliseconds that a finished step stays before the next one starts. */
 const REST = 4500;
 
@@ -63,14 +63,14 @@ export default function HelloModel() {
         tabs.current[next]?.focus();
     };
 
-    const failing = step === 3;
+    const failing = current.title === 'Errors';
     const active = hot ? PART_LINES[hot] : current.beats[beat];
     const lineProps = (line: number) => {
         const [from, to] = current.block;
         const on = line === active;
         const red = failing && line === 6 && beat > 0;
         return {
-            onPointerEnter: () => setHot(LINE_PARTS[line] ?? null),
+            onPointerEnter: () => setHot(partOfLine(current, line)),
             onPointerLeave: () => setHot(null),
             style: {
                 display: 'block',
@@ -87,7 +87,7 @@ export default function HelloModel() {
     return (
         <div ref={el => { targetRef.current = el; }} className="mt-12">
             <div className="flex items-center justify-center gap-2">
-                <div role="tablist" aria-label="From the code to the result" onKeyDown={onKeyDown}
+                <div role="tablist" aria-label="From the code to the picture" onKeyDown={onKeyDown}
                     className="flex items-center gap-0.5 rounded-full bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/80">
                     {STEPS.map(({ title }, i) => {
                         const Icon = ICONS[i], on = i === step;

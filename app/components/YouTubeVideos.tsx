@@ -23,6 +23,26 @@ const featuredTalk: YouTubeVideo = {
 
 const communityVideos: YouTubeVideo[] = [
     {
+        title: "User-friendly Inference with RxInfer's ProjectedTo Constraints",
+        description: "Traditional message passing-based Bayesian inference algorithms are fast but often struggle with real-world models that lack closed-form update rules, such as those with non-conjugate terms or any external code integrated into RxInfer: differential equation solvers, root finding, or even code outside of Julia. The Bayesian inference package RxInfer (from v3) introduces a powerful projection mechanism that overcomes this limitation, enabling modelers to maintain the speed of message passing while handling complex model components.",
+        videoId: "Jf3QfHFgfFE",
+        author: "Mykola Lukashchuk and Dmitry Bagaev",
+        tags: ["JuliaCon", "Optimization"]
+    },
+    {
+        title: "Getting Started with Bayes in Engineering: Implementing Kalman Filters with RxInfer.jl",
+        description: "A practical guide to implementing Bayesian methods in engineering applications, demonstrating how to handle uncertainty using Kalman filters and modern tools.",
+        videoId: "w1EU-B5Gzoo",
+        author: "Victor Flores Terrazas",
+        tags: ["PyCon DE & PyData", "Bayesian Methods", "Engineering", "Kalman Filters"]
+    },
+    {
+        title: "Generalized Coordinates in RxInfer.jl",
+        description: "A video of the Active Inference Institute, with code from the RxInfer examples",
+        videoId: "qUJK1IDxKzg",
+        author: "Active Inference Institute"
+    },
+    {
         title: "Fast Bayesian Inference with RxInfer.jl",
         description: "A comprehensive guide to performing fast Bayesian inference using RxInfer.jl",
         videoId: "KuluqEzFtm8"
@@ -42,20 +62,6 @@ const communityVideos: YouTubeVideo[] = [
         description: "Explore RxInfer's applications in Active Inference",
         videoId: "PVeyvHSAwmk",
         startTime: 5484
-    },
-    {
-        title: "Bayesian Methods in Engineering Applications with RxInfer",
-        description: "A practical guide to implementing Bayesian methods in engineering applications, demonstrating how to handle uncertainty using Kalman filters and modern tools.",
-        videoId: "w1EU-B5Gzoo",
-        author: "Victor Flores Terrazas",
-        tags: ["PyCon DE & PyData", "Bayesian Methods", "Engineering", "Kalman Filters"]
-    },
-    {
-        title: "User-friendly Inference with RxInfer's ProjectedTo Constraints",
-        description: "Traditional message passing-based Bayesian inference algorithms are fast but often struggle with real-world models that lack closed-form update rules, such as those with non-conjugate terms or any external code integrated into RxInfer: differential equation solvers, root finding, or even code outside of Julia. The Bayesian inference package RxInfer (from v3) introduces a powerful projection mechanism that overcomes this limitation, enabling modelers to maintain the speed of message passing while handling complex model components.",
-        videoId: "Jf3QfHFgfFE",
-        author: "Mykola Lukashchuk",
-        tags: ["JuliaCon", "Optimization"]
     },
     {
         title: "Keep Calm and Trust AI",
@@ -108,6 +114,7 @@ function CommunityVideoCard({ video }: { video: YouTubeVideo }) {
             <h3 className="text-lg font-semibold text-gray-800">
                 {video.title}
             </h3>
+            {video.author && <p className="-mt-2 text-sm text-gray-500">{video.author}</p>}
         </div>
     )
 }

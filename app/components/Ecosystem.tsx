@@ -113,7 +113,7 @@ export default function Ecosystem() {
         <section id="ecosystem" className="w-full py-20">
             <BlockHeader
                 id="ecosystem"
-                title="Packages"
+                title="Stable Ecosystem"
                 subtitle="RxInfer combines these Julia packages. Each one also works on its own."
                 align="center"
             />

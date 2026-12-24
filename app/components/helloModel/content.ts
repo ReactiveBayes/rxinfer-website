@@ -1,5 +1,5 @@
-// The example of the "Hello World" section. The labels, the posteriors and the error are the output of
-// RxInfer 6.4 for this model, with `y = 4.0 .+ 0.5 .* randn(Xoshiro(1), 100)`.
+// The example of the "Hello World" section. The labels and the error are the output of RxInfer 6.4
+// for this model with 100 observations.
 
 export const MODEL_CODE = `using RxInfer
 @model function sensor(y)
@@ -54,19 +54,11 @@ export const STEPS: Step[] = [
     },
     {
         title: 'Constraints',
-        caption: 'The constraints make μ and τ independent in the posterior. In the picture, each has its own area, and a cut marks where they separate.',
+        caption: 'The constraints make μ and τ independent in the posterior. In the picture, each has its own area, and a cut marks where they separate. infer takes the same constraints.',
         code: FULL_CODE,
-        block: [10, 12],
-        beats: [10, 11, 11],
+        block: [10, 20],
+        beats: [10, 11, 11, 17],
         pace: 1100,
-    },
-    {
-        title: 'Inference',
-        caption: 'infer passes messages along the edges. The 100 measurements come from a normal distribution with mean 4 and precision 4.',
-        code: FULL_CODE,
-        block: [14, 20],
-        beats: [14, 19, 19, 19, 19],
-        pace: 1500,
     },
     {
         title: 'Errors',
@@ -78,17 +70,12 @@ export const STEPS: Step[] = [
     },
 ];
 
-/** Posterior mean and standard deviation after each iteration. */
-export const ITERATIONS = [
-    { mu: { mean: 3.9689, std: 1.0621 }, tau: { mean: 0.00876, std: 0.00123 } },
-    { mu: { mean: 4.0136, std: 0.1168 }, tau: { mean: 0.7326, std: 0.1026 } },
-    { mu: { mean: 4.0141, std: 0.052 }, tau: { mean: 3.6978, std: 0.5178 } },
-    { mu: { mean: 4.0141, std: 0.051 }, tau: { mean: 3.8506, std: 0.5392 } },
-    { mu: { mean: 4.0141, std: 0.0509 }, tau: { mean: 3.8522, std: 0.5394 } },
-];
+export type Part = 'mu' | 'tau' | 'loop' | 'y' | 'constraints';
 
-export type Part = 'mu' | 'tau' | 'loop' | 'y';
+const MODEL_PARTS: Record<number, Part> = { 3: 'mu', 4: 'tau', 5: 'loop', 6: 'y' };
+const CONSTRAINT_PARTS: Record<number, Part> = { 10: 'constraints', 11: 'constraints', 12: 'constraints', 17: 'constraints' };
 
-/** The part of the picture that each line of the model creates. */
-export const LINE_PARTS: Record<number, Part> = { 3: 'mu', 4: 'tau', 5: 'loop', 6: 'y' };
-export const PART_LINES: Record<Part, number> = { mu: 3, tau: 4, loop: 5, y: 6 };
+/** The part of the picture that belongs to a line of the code. */
+export const partOfLine = (step: Step, line: number): Part | null =>
+    MODEL_PARTS[line] ?? (step.code === FULL_CODE ? CONSTRAINT_PARTS[line] : undefined) ?? null;
+export const PART_LINES: Record<Part, number> = { mu: 3, tau: 4, loop: 5, y: 6, constraints: 11 };
