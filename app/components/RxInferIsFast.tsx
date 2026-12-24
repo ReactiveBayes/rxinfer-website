@@ -101,6 +101,7 @@ export default function RxInferIsFast() {
                             />
                             <Bar
                                 dataKey="RxInfer"
+                                isAnimationActive={false}
                                 fill="#22c55e"
                                 radius={4}
                                 label={{
@@ -113,6 +114,7 @@ export default function RxInferIsFast() {
                             />
                             <Bar
                                 dataKey="HMC"
+                                isAnimationActive={false}
                                 fill="#cbd5e1"
                                 radius={4}
                                 label={{
