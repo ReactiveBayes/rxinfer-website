@@ -49,8 +49,8 @@ export default function Supporters() {
         <section id="supporters" className="w-full py-20">
             <BlockHeader
                 id="supporters"
-                title="Thanks to Our Supporters"
-                subtitle="We're grateful to these amazing organizations for their continued support and contributions"
+                title="Supporters"
+                subtitle="These organizations support the development of RxInfer"
                 align="center"
             />
             <div className="mt-16 flex flex-col items-center">

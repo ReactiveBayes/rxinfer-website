@@ -14,13 +14,13 @@ interface EcosystemPackage {
 const packages: EcosystemPackage[] = [
     {
         name: "Rocket.jl",
-        description: "Enables reactive programming in Julia for processing of asynchronous data streams.",
+        description: "Reactive programming in Julia, for asynchronous streams of data.",
         icon: Rocket,
         url: "https://github.com/reactivebayes/Rocket.jl"
     },
     {
         name: "ReactiveMP.jl",
-        description: "Efficient and schedule-free reactive message passing-based inference engine, running the rules of the rule packages.",
+        description: "The inference engine: it passes messages on a factor graph as data arrives, without a fixed schedule.",
         icon: Mail,
         url: "https://github.com/reactivebayes/ReactiveMP.jl"
     },
@@ -32,19 +32,19 @@ const packages: EcosystemPackage[] = [
     },
     {
         name: "GraphPPL.jl",
-        description: "Powerful, user-friendly, graph-based specification of both model and inference constraints.",
+        description: "The model language: it turns the code of a model into a factor graph, and draws it.",
         icon: GitBranch,
         url: "https://github.com/reactivebayes/GraphPPL.jl"
     },
     {
         name: "ExponentialFamily.jl",
-        description: "A package that implements the rich family of probability distributions.",
+        description: "Exponential family distributions and their natural parameters.",
         icon: Database,
         url: "https://github.com/reactivebayes/ExponentialFamily.jl"
     },
     {
         name: "BayesBase.jl",
-        description: "A package that serves as an umbrella, defining methods essential for Bayesian statistics.",
+        description: "The common functions for Bayesian statistics that the other packages share.",
         icon: Box,
         url: "https://github.com/reactivebayes/BayesBase.jl"
     }
@@ -92,7 +92,7 @@ function CommunityCard() {
                 </h3>
             </div>
             <p className="text-gray-600 flex-grow leading-relaxed">
-                RxInfer is built upon the incredible Julia ecosystem - its powerful packages for statistics and scientific computing make RxInfer possible.
+                RxInfer uses many other Julia packages for statistics and scientific computing, such as Distributions.jl.
             </p>
             <Link 
                 href="https://julialang.org/packages/"
@@ -114,7 +114,7 @@ export default function Ecosystem() {
             <BlockHeader
                 id="ecosystem"
                 title="Stable Ecosystem"
-                subtitle="Unleash the power of Bayesian inference with our robust ecosystem of Julia packages"
+                subtitle="RxInfer combines these Julia packages. Each one also works on its own."
                 align="center"
             />
             

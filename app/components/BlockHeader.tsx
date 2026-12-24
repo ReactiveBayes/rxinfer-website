@@ -66,7 +66,7 @@ export default function BlockHeader({
                 }`}
         >
             <h2
-                className={`text-5xl font-bold bg-gradient-to-r from-green-600 to-blue-500 bg-clip-text text-transparent
+                className={`text-4xl md:text-5xl pb-1 font-bold bg-gradient-to-r from-green-600 to-blue-500 bg-clip-text text-transparent
                     transform transition-all duration-700 ease-out
                     opacity-0 translate-y-8 motion-reduce:translate-y-0
                     ${isVisible ? '!opacity-100 !translate-y-0' : ''}`}
@@ -105,7 +105,7 @@ export default function BlockHeader({
                         />
                     </div>
                     <p
-                        className={`text-2xl text-gray-500 leading-snug max-w-2xl
+                        className={`text-xl md:text-2xl text-gray-500 leading-snug max-w-2xl
                             transform transition-all duration-700 delay-400 ease-out
                             opacity-0 translate-y-8 motion-reduce:translate-y-0
                             ${isVisible ? '!opacity-100 !translate-y-0' : ''}`}

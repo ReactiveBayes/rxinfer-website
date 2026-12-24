@@ -15,13 +15,33 @@ interface YouTubeVideo {
 
 const featuredTalk: YouTubeVideo = {
     title: "RxInfer: Reactive Message Passing Based Inference",
-    description: "Learn about the core concepts behind RxInfer, its implementation, and how it enables reactive probabilistic programming with message passing-based inference. This talk from JuliaCon 2023 covers the fundamental principles and demonstrates real-world applications.",
+    description: "The talk explains reactive message passing, how RxInfer implements it, and what it is used for.",
     videoId: "qXrvDVm_fnE",
     author: "Dmitry Bagaev",
     tags: ["JuliaCon 2023", "Tutorial", "Message Passing", "Reactive Programming"]
 }
 
 const communityVideos: YouTubeVideo[] = [
+    {
+        title: "User-friendly Inference with RxInfer's ProjectedTo Constraints",
+        description: "Traditional message passing-based Bayesian inference algorithms are fast but often struggle with real-world models that lack closed-form update rules, such as those with non-conjugate terms or any external code integrated into RxInfer: differential equation solvers, root finding, or even code outside of Julia. The Bayesian inference package RxInfer (from v3) introduces a powerful projection mechanism that overcomes this limitation, enabling modelers to maintain the speed of message passing while handling complex model components.",
+        videoId: "Jf3QfHFgfFE",
+        author: "Mykola Lukashchuk and Dmitry Bagaev",
+        tags: ["JuliaCon", "Optimization"]
+    },
+    {
+        title: "Getting Started with Bayes in Engineering: Implementing Kalman Filters with RxInfer.jl",
+        description: "A practical guide to implementing Bayesian methods in engineering applications, demonstrating how to handle uncertainty using Kalman filters and modern tools.",
+        videoId: "w1EU-B5Gzoo",
+        author: "Victor Flores Terrazas",
+        tags: ["PyCon DE & PyData", "Bayesian Methods", "Engineering", "Kalman Filters"]
+    },
+    {
+        title: "Generalized Coordinates in RxInfer.jl",
+        description: "A video of the Active Inference Institute, with code from the RxInfer examples",
+        videoId: "qUJK1IDxKzg",
+        author: "Active Inference Institute"
+    },
     {
         title: "Fast Bayesian Inference with RxInfer.jl",
         description: "A comprehensive guide to performing fast Bayesian inference using RxInfer.jl",
@@ -42,20 +62,6 @@ const communityVideos: YouTubeVideo[] = [
         description: "Explore RxInfer's applications in Active Inference",
         videoId: "PVeyvHSAwmk",
         startTime: 5484
-    },
-    {
-        title: "Bayesian Methods in Engineering Applications with RxInfer",
-        description: "A practical guide to implementing Bayesian methods in engineering applications, demonstrating how to handle uncertainty using Kalman filters and modern tools.",
-        videoId: "w1EU-B5Gzoo",
-        author: "Victor Flores Terrazas",
-        tags: ["PyCon DE & PyData", "Bayesian Methods", "Engineering", "Kalman Filters"]
-    },
-    {
-        title: "User-friendly Inference with RxInfer's ProjectedTo Constraints",
-        description: "Traditional message passing-based Bayesian inference algorithms are fast but often struggle with real-world models that lack closed-form update rules, such as those with non-conjugate terms or any external code integrated into RxInfer: differential equation solvers, root finding, or even code outside of Julia. The Bayesian inference package RxInfer (from v3) introduces a powerful projection mechanism that overcomes this limitation, enabling modelers to maintain the speed of message passing while handling complex model components.",
-        videoId: "Jf3QfHFgfFE",
-        author: "Mykola Lukashchuk",
-        tags: ["JuliaCon", "Optimization"]
     },
     {
         title: "Keep Calm and Trust AI",
@@ -108,6 +114,7 @@ function CommunityVideoCard({ video }: { video: YouTubeVideo }) {
             <h3 className="text-lg font-semibold text-gray-800">
                 {video.title}
             </h3>
+            {video.author && <p className="-mt-2 text-sm text-gray-500">{video.author}</p>}
         </div>
     )
 }
@@ -117,18 +124,18 @@ export default function YouTubeVideos() {
         <section id="videos" className="w-full flex flex-col gap-16 py-20">
             <BlockHeader
                 id="videos"
-                title="Watch JuliaCon Talk"
-                subtitle="Deep dive into RxInfer's architecture and capabilities"
+                title="Videos"
+                subtitle="A talk about RxInfer at JuliaCon 2023"
                 align="center"
             />
             <FeaturedVideoCard video={featuredTalk} />
 
             <div className="flex flex-col gap-4">
                 <h1 className="text-3xl font-bold text-center bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
-                    Community Videos
+                    Community videos
                 </h1>
                 <p className="text-gray-600 text-center mb-8">
-                    Join our growing community and explore more videos from Julia developers. Share your own experiences and connect with fellow RxInfer users!
+                    Tutorials and talks by RxInfer users and developers
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {communityVideos.map((video, index) => (

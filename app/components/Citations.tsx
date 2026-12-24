@@ -108,7 +108,7 @@ export default function Citations() {
             <BlockHeader
                 id="citations"
                 title="Citing RxInfer"
-                subtitle="RxInfer.jl is an MIT Licensed Open Source Project. If you use RxInfer.jl in your research, please consider citing our papers."
+                subtitle="RxInfer.jl is open source under the MIT license. If you use it in your research, please cite these papers."
                 align="center"
             />
             <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">

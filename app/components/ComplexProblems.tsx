@@ -15,28 +15,28 @@ interface DemoCase {
 
 const demoCases: DemoCase[] = [
     {
-        title: "Track Hidden States in Real-time",
-        description: "Unveil real-time insights into dynamic systems with our software's prowess in tracking hidden states. By providing continuous monitoring and analysis, our tool empowers you to gain a deeper understanding of complex processes, enabling informed decision-making and proactive responses.",
+        title: "Hidden states of a double pendulum",
+        description: "Only one of the two angles is measured, with noise. RxInfer estimates both angles and both velocities, with their uncertainty.",
         videoUrl: "/videos/nlds.webm",
-        tags: ["Dynamic Systems", "Real-time", "State Tracking"]
+        tags: ["Nonlinear dynamics", "State estimation"]
     },
     {
-        title: "Smart Navigation & Collision Avoidance",
-        description: "Stay in control, prevent collisions, and streamline routes effortlessly with RxInfer. Streamline your navigation experience and enhance safety.",
+        title: "Trajectory planning without collisions",
+        description: "Four agents of different sizes move to their goals. Inference finds trajectories that avoid the obstacles and the other agents.",
         videoUrl: "/videos/collision.webm",
-        tags: ["Navigation", "Safety", "Automation"]
+        tags: ["Planning", "Multiple agents"]
     },
     {
-        title: "Reactive Reasoning with Active Inference",
-        description: "Enhance your decision-making process with the Active Inference framework. Designed to help you analyze incoming information in real-time, this tool enables you to make well-informed choices and adapt to changing situations effectively.",
+        title: "Control with active inference",
+        description: "An agent infers its next action from a model of its environment and a goal: a car on a hill, a pendulum, a drone, and a cart with a pole.",
         videoUrl: "/videos/aif.webm",
-        tags: ["Active Inference", "Decision Making", "Adaptive"]
+        tags: ["Active inference", "Control"]
     },
     {
-        title: "Enhance Standard ML Techniques with Probabilistic Inference",
-        description: "Explore how RxInfer extends standard ML techniques with probabilistic inference, providing a more robust and flexible approach to handling complex problems that require uncertainty estimation.",
+        title: "Pose tracking with uncertainty",
+        description: "A standard machine learning model gives the pose in each video frame. A probabilistic model on top of it tracks the pose over time and shows how certain it is.",
         videoUrl: "/videos/posetracking.webm",
-        tags: ["Standard ML", "Probabilistic Inference", "Complex Problems"]
+        tags: ["Computer vision", "Tracking"]
     },
 ]
 
@@ -61,7 +61,7 @@ function DemoCard({ demo, align }: { demo: DemoCase, align: "left" | "right" }) 
                     ))}
                 </div>
             </div>
-            <div className="w-full rounded-xl overflow-hidden bg-black">
+            <div className="w-full rounded-xl overflow-hidden border border-slate-200 bg-white">
                 <VideoComponent src={demo.videoUrl} />
             </div>
         </div>
@@ -73,24 +73,24 @@ export default function ComplexProblems() {
         <section id="complex-problems" className="w-full py-20">
             <BlockHeader
                 id="complex-problems"
-                title="Solve Complex Problems"
-                subtitle="See RxInfer in action with real-world applications"
+                title="Applications"
+                subtitle="Tracking, planning, and control"
                 align="center"
             />
-            <div className="mt-16 flex flex-col gap-4">
+            <div className="mt-16 flex flex-col gap-16">
                 {demoCases.map((demo, index) => (
                     <DemoCard key={index} demo={demo} align={index % 2 === 0 ? "left" : "right"} />
                 ))}
             </div>
             <div className="flex flex-col gap-4 items-center mt-12">
                 <p className="text-lg text-gray-600 leading-relaxed text-center mb-4">
-                    Discover more examples and see how RxInfer can help solve your inference problems.
+                    The code of many more models is on the examples website.
                 </p>
                 <Link
                     href="https://examples.rxinfer.com"
                     className="inline-flex items-center gap-2 px-6 py-3 text-lg font-semibold text-white bg-gradient-to-r from-blue-600 to-green-600 rounded-full transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                 >
-                    Explore More Examples
+                    All examples
                     <ArrowRight className="w-5 h-5" />
                 </Link>
             </div>

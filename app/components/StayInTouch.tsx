@@ -48,8 +48,8 @@ export default function StayInTouch() {
         <section id="stay-in-touch" className="w-full gap-12 pt-20">
             <BlockHeader
                 id="stay-in-touch"
-                title="Let's stay in touch!"
-                subtitle="Here are some of the ways you can follow us:"
+                title="Stay in touch"
+                subtitle="Questions, issues, and news"
             />
             <div className="flex flex-col gap-4 max-w-6xl mx-auto pt-8">
                 <div className="flex flex-col gap-4">
