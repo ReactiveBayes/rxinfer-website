@@ -127,7 +127,7 @@ export default function WhyRxInfer() {
         <section id="why-rxinfer" className="flex flex-col gap-8 w-full py-20">
             <BlockHeader
                 title="Why RxInfer?"
-                subtitle="What you can do with it"
+                subtitle="Bayesian inference for models that you write yourself"
                 id="why-rxinfer"
                 align="center"
             />
@@ -135,64 +135,64 @@ export default function WhyRxInfer() {
                 <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                     <Feature
                         icon={Code2}
-                        title="Models as Julia code"
-                        description="Write a model with ~ statements, loops, and submodels. Constraints on the posterior go in a separate block."
+                        title="Readable models"
+                        description="The code of a model looks like its equations."
                         colorIndex={0}
                         align="left"
                     />
                     <Feature
                         icon={Workflow}
                         title="Model visualization"
-                        description="visualize_model draws the structure of a model and its constraints, as an interactive picture in Pluto and Jupyter."
+                        description="See the structure of your model as an interactive picture."
                         colorIndex={1}
                         align="left"
                     />
                     <Feature
                         icon={MessageCircleWarning}
-                        title="Errors with suggestions"
-                        description="If a prior does not fit or a constraint is missing, the error names the statement and suggests a change."
+                        title="Helpful errors"
+                        description="Error messages show what is wrong in the model and how to fix it."
                         colorIndex={2}
                         align="left"
                     />
                     <Feature
                         icon={Waves}
                         title="Streaming data"
-                        description="Posteriors update with each new observation, without a new run on all the data."
+                        description="Results update as soon as new data arrives."
                         colorIndex={3}
                         align="left"
                     />
                     <Feature
                         icon={GitMerge}
                         title="Hybrid models"
-                        description="One model can have both discrete and continuous latent variables."
+                        description="Combine discrete and continuous variables in one model."
                         colorIndex={4}
                         align="left"
                     />
                     <Feature
                         icon={Scale}
                         title="Large models"
-                        description="Inference scales to models with millions of parameters and observations."
+                        description="Inference scales to millions of parameters and observations."
                         colorIndex={5}
                         align="left"
                     />
                     <Feature
                         icon={Puzzle}
-                        title="Custom nodes and rules"
-                        description="Add your own nodes and message passing rules, also from a separate package."
+                        title="Extensible"
+                        description="Add your own distributions, functions, and inference rules."
                         colorIndex={0}
                         align="left"
                     />
                     <Feature
                         icon={Cpu}
                         title="Compiled inference"
-                        description="Compile inference into one XLA program with Reactant.jl, for CPUs and GPUs (partial support)."
+                        description="Compile supported models with Reactant.jl to run on CPUs and GPUs."
                         colorIndex={1}
                         align="left"
                     />
                     <Feature
                         icon={Users}
-                        title="Open source community"
-                        description="Ask questions and share models in the discussions on GitHub."
+                        title="Open source"
+                        description="Developed on GitHub, where you can ask questions and contribute."
                         colorIndex={2}
                         align="left"
                     />
